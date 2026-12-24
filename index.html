@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas 2026 Countdown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <main class="container">
+    <div class="badge">
+      <span class="dot" aria-hidden="true"></span>
+      <span>December 25, 2026</span>
+    </div>
+
+    <h1 id="heading">Countdown to Christmas</h1>
+    <p class="subtitle" id="subtitle">Every moment brings us closer to midnight</p>
+
+    <section class="countdown" id="countdown" aria-live="polite">
+      <div class="time-card">
+        <span class="value" id="days">00</span>
+        <span class="label">Days</span>
+      </div>
+      <div class="time-card">
+        <span class="value" id="hours">00</span>
+        <span class="label">Hours</span>
+      </div>
+      <div class="time-card">
+        <span class="value" id="minutes">00</span>
+        <span class="label">Minutes</span>
+      </div>
+      <div class="time-card">
+        <span class="value" id="seconds">00</span>
+        <span class="label">Seconds</span>
+      </div>
+    </section>
+
+    <p class="celebration" id="celebration" hidden>
+      Merry Christmas! Wishing you joy, warmth, and bright skies.
+    </p>
+
+    <div class="controls">
+      <button type="button" class="btn btn-primary" id="launchBtn">
+        Launch Firework
+      </button>
+      <button type="button" class="btn btn-secondary" id="finaleBtn">
+        Grand Finale
+      </button>
+      <button type="button" class="btn btn-ghost" id="toggleAutoBtn" aria-pressed="false">
+        Auto: On
+      </button>
+      <button type="button" class="btn btn-surprise" id="surpriseBtn">
+        Unlock Surprise
+      </button>
+    </div>
+
+    <p class="hint">Click or tap anywhere in the sky to launch a firework</p>
+  </main>
+
+  <div class="modal-overlay" id="pinModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close">&times;</button>
+
+      <div id="pinFormView">
+        <h2 id="modalTitle">A Little Surprise</h2>
+        <p class="modal-desc">Enter the special date PIN to unlock your message.</p>
+        <form id="pinForm" autocomplete="off">
+          <input
+            type="text"
+            id="pinInput"
+            class="pin-input"
+            inputmode="numeric"
+            placeholder="000000"
+            maxlength="8"
+            aria-label="Surprise PIN"
+            required
+          />
+          <p class="pin-error" id="pinError" hidden>Incorrect PIN. Try again!</p>
+          <button type="submit" class="btn btn-primary btn-full">Unlock</button>
+        </form>
+      </div>
+
+      <div id="secretView" class="secret-view" hidden>
+        <div class="secret-glow" aria-hidden="true"></div>
+        <div class="secret-hearts" id="secretHearts" aria-hidden="true"></div>
+        <div class="heart-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+        <p class="secret-eyebrow">For You</p>
+        <h2 class="secret-message">Merry Christmas MyLove!</h2>
+        <div class="secret-divider" aria-hidden="true">
+          <span></span>
+          <span class="star">&#10022;</span>
+          <span></span>
+        </div>
+        <p class="secret-note">Wishing you all the warmth, laughter, and magic tonight.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
